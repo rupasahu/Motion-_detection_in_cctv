@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Motion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🎥 Motion Detection System</h1>
+    <p class="subtitle">Upload a CCTV video to detect motion</p>
+
+    <form method="POST" enctype="multipart/form-data" class="upload-box">
+        <input type="file" name="video" required>
+        <button type="submit">Upload & Detect</button>
+    </form>
+
+    {% if result %}
+        <div class="result {{ 'motion' if result == 'Motion Detected' else 'no-motion' }}">
+            {{ result }}
+        </div>
+    {% endif %}
+
+    {% if frames %}
+        <h2>Detected Frames</h2>
+        <div class="gallery">
+            {% for frame in frames %}
+                <img src="{{ frame }}" alt="frame">
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
